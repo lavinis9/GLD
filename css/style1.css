@@ -185,10 +185,6 @@ img {
     display: none;
 }
 
-/* hover-to-preview only on devices with a real mouse - on touch, :hover
-   doesn't reflect a finger, and relying on it (or on :focus-within)
-   caused the dropdown to close itself the instant a second tap landed
-   on one of its links, so the tap never actually navigated anywhere. */
 @media (hover: hover) and (pointer: fine) {
 
     .dropdown1:hover a,
@@ -197,9 +193,6 @@ img {
     }
 }
 
-/* universal tap/click toggle via a persistent checkbox state - this is
-   what makes the dropdown stay open long enough for a second tap on a
-   link to register, on every device including touch. */
 .dropdown2 .dd-toggle:checked~#Units a,
 .dropdown1 .dd-toggle:checked~#LExercise a {
     display: block;
@@ -208,8 +201,6 @@ img {
 .drpd:hover {
     cursor: pointer;
 }
-
-/* ---- hamburger toggle (needs the small HTML snippet from the chat reply) ---- */
 
 .menu-toggle {
     display: none;
@@ -231,8 +222,6 @@ img {
     background-color: #108dcc;
     border-radius: 2px;
 }
-
-/* ===================== MAIN CONTENT ===================== */
 
 .main-content {
     background-color: #080f1b;
@@ -442,26 +431,15 @@ p {
     font-size: 18px;
 }
 
-/* ===================== FEATURE CARDS (grid) ===================== */
-/* .learning-results + .feature (top row) share the exact same rule as
-   .definition + .application below, so the two pairs line up the same way. */
-
 .features-section {
     background-color: #080f1b;
     display: grid;
-    /* fixed 2 columns, NOT auto-fit: .content-section spans
-       grid-column: 1 / -1, so it "uses" every auto-fit column and stops
-       auto-fit from ever collapsing a spare one - that was the real
-       reason .learning-results/.feature kept rendering narrower than
-       .definition/.application. A fixed column count removes that. */
     grid-template-columns: repeat(2, 1fr);
     gap: clamp(20px, 4vw, 40px);
     width: 100%;
     padding: clamp(16px, 3vw, 32px) 0;
 }
 
-/* harmless cleanup: keep the stray <br> between .feature and
-   .content-section out of layout entirely */
 .features-section>br {
     display: none;
 }
@@ -532,8 +510,6 @@ p {
     border-radius: 20px;
 }
 
-/* ===================== "WHAT IS LOGIC DESIGN" / APPLICATION ===================== */
-
 .container2 {
     background-color: #080f1b;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -557,8 +533,6 @@ p {
     font-style: normal;
     font-size: 18px;
 }
-
-/* ===================== FOOTER ===================== */
 
 .site-footer {
     background-color: #001d2c;
@@ -659,16 +633,12 @@ a {
     animation-iteration-count: 1;
 }
 
-/* ===================== CLEARFIX ===================== */
-
 .about-intro::after,
 .container::after {
     content: "";
     display: table;
     clear: both;
 }
-
-/* ===================== RESPONSIVE BREAKPOINTS ===================== */
 
 @media (max-width: 900px) {
     .about-intro {
